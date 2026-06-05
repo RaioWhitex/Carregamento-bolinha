@@ -1,0 +1,64 @@
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8eaed;
+}
+
+/* ── ANEL ─────────────────────────────────────────
+   Neumorphism: sombra clara em cima-esquerda
+   e sombra escura em baixo-direita, criando
+   a ilusão de anel elevado/côncavo.
+───────────────────────────────────────────────── */
+
+.ring {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+
+  /* Efeito neumorphism no anel */
+  background: #e8eaed;
+  box-shadow:
+    /* sombra externa clara (cima-esquerda) */
+    -10px -10px 24px #fff,
+    /* sombra externa escura (baixo-direita) */
+     10px  10px 24px #c5c8d0,
+    /* sombra interna clara (cria o buraco) */
+    inset -6px -6px 14px #fff,
+    /* sombra interna escura */
+    inset  6px  6px 14px #c5c8d0;
+
+  /* A bolinha azul orbita ao redor do anel */
+  animation: spin 2.5s linear infinite;
+}
+
+/* ── BOLINHA AZUL ── */
+
+.dot {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #4a7fe8;
+  box-shadow: 0 0 10px rgba(74, 127, 232, 0.5);
+
+  /* Posicionada na borda inferior do anel */
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ── ANIMAÇÃO: gira o anel (e a bolinha junto) ── */
+
+@keyframes spin {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}
